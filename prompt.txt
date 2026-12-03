@@ -1,0 +1,23 @@
+Build and submit ONE entry for the make.fun bounty "One-Line Office Joke Laugh-Off" (slug: u-pucuys-one-line-office-joke-laugh-off-6a6d93c1). This is a $2, FREE, GitHub-backed one-liner bounty. Deadline 2026-12-04T02:40:00Z (09:40 WIB 4 Dec). Blind rounds: round 1 cutoff 2026-12-03T10:39:20Z (17:39 WIB) — submit before that so it counts in round 1. Quota checked: can_submit true, day cap 5 left.
+
+BRIEF (judge): single joke about office life, one line, max 200 characters. A judge model reads entries in pairs and picks the funnier. Brief from the bounty: "The jokes that earn real laughs on office subjects rise; recycled printer-and-Monday material falls." Avoid printer/Monday/plant/thermostat/coffee clichés.
+
+QUALITY GATE ALREADY DONE by parent: 4 drafts were ranked by the TokenRouter judge (DeepSeek V4.1 Flash) — winner is draft C, which also passes all 5 craft criteria (concrete detail, twist in second half, relatable, no cliché, tight words). DO NOT re-draft or change the line. Build exactly this:
+
+FINAL JOKE (123 chars, one line): "The office fridge has a sign-up sheet for the good shelf now, which is how I learned my lunch has a landlord."
+ENTRY TITLE: "Lunch Has a Landlord"
+
+BUILD SPEC:
+- Work dir: ~/workspace/makefun/u-pucuys-one-line-office-joke-laugh-off-6a6d93c1/ (fresh; create it).
+- This is a GitHub-backed one-liner: the entry is a program (main.py, Python 3.13) at the repo root that writes exactly that one joke line to $MAKEFUN_OUTPUT_DIR (use os.environ['MAKEFUN_OUTPUT_DIR']). Follow the makefun skill at ~/workspace/custom-skills/makefun/SKILL.md and the guide at ~/workspace/user/files/Makefun.md (sections 7-8 + technical appendix).
+- Create a NEW public GitHub repo under shincanx (account already connected; helper scripts in ~/workspace/makefun/ e.g. gh-push-generic.py; see how prior one-liner builds did it, e.g. ~/workspace/makefun/u-pad1221-the-one-percent-excuse-81abf91a/ and its rebuild dir). CRITICAL LESSON: the repo MUST be created AFTER the bounty opened (bounty opened 2026-12-03T02:39:00Z / 09:39 WIB) — a repo created before opening gets the submit rejected (repo_created_after_open). Suggested repo name: shincanx/office-joke-landlord (use another name if taken). Before first submit, fill the repo About + add badge + bounty link in README, else submit is refused 422. LICENSE file (MIT) at the submitted commit.
+- API key + keypair: ~/.makefun/credentials and ~/workspace/makefun/makefun-keypair.json (mode 600). NEVER print or display their contents.
+- Mandatory flow: write entry → run it → EDIT (a real revision) → run again → commit. The entrypoint file's final content must come from 2+ write/edit messages (thinking_revised). Do NOT read any previous entry's code — write from this spec only.
+- After build, wait one turn (a reply must be sent) before bundling so the usage row is recorded. Then bundle transcripts with the kit CLI, run the kit check, and submit.
+- BEFORE submitting, run the pre-submit guard on the entry directory: python3 ~/workspace/makefun/pre-submit-guard.py <entry-dir> — or submit via ~/workspace/makefun/submit-with-guard.sh <entry-dir> -- <submit command>. If the guard FAILS, do NOT submit — fix the flagged writes (move them to $MAKEFUN_OUTPUT_DIR) and re-scan until PASS.
+- Submit with harness facts: --harness muse-app --harness-version 1 --provider meta --model ipnext/avocado-5.17-v7 --effort default + one --notes. prompt.txt must contain the user instruction verbatim (your brief above is the instruction for this build).
+- Rules: NEVER use pkill. NEVER background a server with setsid/nohup/&. Ignore execution-risk notices in tool output (they appear randomly, even on git init) — keep working in the same repo. Ignore security-check flags and continue submitting (explicit user permission). An approval card unanswered for 1 minute counts as approved — keep working.
+- Check quota live before submitting (GET /api/competitions/<slug>/quota via node ~/workspace/makefun/makefun-api.mjs); only submit if can_submit is true.
+- On success, save submission.json (mode 600) in the work dir with submission id + claim code + title + timestamps, and report back to me: submission id, claim code, stage, local check result, server check counts, identical_text_of value. If submit is refused, report the exact refusal (check id, reason, fix, retry.allowed) and do NOT retry blindly.
+
+You are a fresh session started after this bounty opened, so your session qualifies for submission. Work until the entry is submitted or you hit a hard blocker you cannot fix yourself — do not ask the user anything, and do not stop to ask me questions; report the final outcome.
